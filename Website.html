@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rami's Wonders</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    padding:20px;
+    background:#f8f9fa;
+    text-align:center;
+}
+
+h2{
+    color:orange;
+}
+
+.nav{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    margin-bottom:20px;
+    font-weight:bold;
+}
+
+.background{
+    background:lightgreen;
+    padding:10px;
+    display:inline-block;
+    border-radius:10px;
+}
+
+.purple-text{
+    color:purple;
+}
+
+.style{
+    color:red;
+    font-weight:bold;
+}
+
+.btn{
+    background:orange;
+    color:white;
+    padding:10px 20px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background:green;
+}
+
+.college-link{
+    display:block;
+    margin:15px;
+    text-decoration:none;
+}
+
+.size{
+    width:80%;
+    max-width:900px;
+    border-radius:10px;
+}
+
+.product{
+    width:500px;
+    margin:20px auto;
+    border:1px solid #ccc;
+    border-radius:10px;
+    box-shadow:0 0 10px lightgray;
+}
+
+.product img{
+    width:250px;
+    height:250px;
+    border-radius:10px;
+}
+
+.price{
+    color:green;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.company{
+    color:gray;
+}
+
+.footer-text{
+    margin-top:20px;
+}
+
+/* Todo Section */
+
+.todo-box{
+    width:500px;
+    margin:30px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px lightgray;
+}
+
+.todo-box input{
+    padding:8px;
+    width:60%;
+}
+
+.todo-box button{
+    padding:8px 15px;
+    margin-left:5px;
+}
+
+.task{
+    display:flex;
+    justify-content:space-between;
+    margin-top:10px;
+    padding:10px;
+    border:1px solid #ddd;
+    border-radius:5px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Wonders of Ramitha's Life</h2>
+
+<div class="nav">
+    <span>Home</span>
+    <span>Birth</span>
+    <span>Wonders</span>
+    <span>Life History</span>
+    <span>End</span>
+</div>
+
+<p class="background">
+    Wonders of life are displayed here.
+</p>
+
+<p class="purple-text">
+    She has to set her life in her own perspectives.
+</p>
+
+<h4>Excitements</h4>
+
+<p class="style">A EIE Student</p>
+
+<a class="college-link"
+href="https://kec.linways.com/ams/student/my-fee/pay-fee?redir=true"
+target="_blank">
+My College Portal
+</a>
+
+<p class="style">RAMITHA J</p>
+
+<form>
+
+<input type="text" placeholder="Roll Number"><br><br>
+
+<input type="text" placeholder="Enter Your Name"><br><br>
+
+<input type="text" placeholder="Department"><br><br>
+
+<input type="number" placeholder="Mobile Number"><br><br>
+
+<input type="email" placeholder="Email"><br><br>
+
+<input type="date"><br><br>
+
+<input type="time"><br><br>
+
+<input type="radio" name="year"> II Year
+<input type="radio" name="year"> III Year
+<input type="radio" name="year"> IV Year
+
+<br><br>
+
+<input type="checkbox"> Social Reformer
+
+<br><br>
+
+<textarea rows="5" cols="40" placeholder="Feedback"></textarea>
+
+<br><br>
+
+<select>
+    <option>Optimistic</option>
+    <option>Visionary</option>
+    <option>Honest</option>
+</select>
+
+<br><br>
+
+<button type="button" class="btn">Click Me</button>
+
+</form>
+
+<br>
+
+<img class="size"
+src="C:\Users\ADMIN\Downloads\New folder (2)\IMG-20260522-WA0019.jpg"
+alt="Kongu Engineering College">
+
+<div class="product">
+    <img src="https://cdn.pixabay.com/photo/2024/02/24/19/00/phone-8594571_1280.jpg" alt="Mobile">
+
+    <h3>Nike Rami's Mobile</h3>
+
+    <p class="price">₹11000</p>
+
+    <p class="company">Company: OPPO A38</p>
+</div>
+
+<!-- TODO LIST -->
+
+<div class="todo-box">
+
+    <h2>📝 My Todo List</h2>
+
+    <input type="text" id="taskInput" placeholder="Enter Task">
+
+    <button onclick="addTask()" id="addBtn">
+        Add
+    </button>
+
+    <div id="taskList"></div>
+
+</div>
+
+<div class="footer-text">
+    <h2><u>She is a Fantasy</u></h2>
+</div>
+
+<script>
+
+let tasks = [];
+let editIndex = -1;
+
+function addTask(){
+
+    let input =
+    document.getElementById("taskInput");
+
+    let value = input.value;
+
+    if(value === ""){
+        alert("Enter a Task");
+        return;
+    }
+
+    if(editIndex === -1){
+
+        tasks.push(value);
+
+    }else{
+
+        tasks[editIndex] = value;
+        editIndex = -1;
+
+        document.getElementById("addBtn")
+        .innerText = "Add";
+    }
+
+    input.value = "";
+    displayTasks();
+}
+
+function displayTasks(){
+
+    let output = "";
+
+    tasks.forEach((task,index)=>{
+
+        output += `
+        <div class="task">
+
+            <span>${task}</span>
+
+            <div>
+
+            <button onclick="editTask(${index})">
+            Edit
+            </button>
+
+            <button onclick="deleteTask(${index})">
+            Delete
+            </button>
+
+            </div>
+
+        </div>
+        `;
+    });
+
+    document.getElementById("taskList")
+    .innerHTML = output;
+}
+
+function editTask(index){
+
+    document.getElementById("taskInput")
+    .value = tasks[index];
+
+    editIndex = index;
+
+    document.getElementById("addBtn")
+    .innerText = "Update";
+}
+
+function deleteTask(index){
+
+    tasks.splice(index,1);
+
+    displayTasks();
+}
+
+</script>
+
+</body>
+</html>
+```
